@@ -10,6 +10,11 @@ reconnects by itself after a drop. There is no connect button.
 
 * `view_only=1` - do not send mouse or keyboard input. This is a client-side
   setting. It is not an access control: anyone holding the URL can remove it.
+* `viewer=<id>` - passed on to the WebSocket URL, so the server can tell which
+  connection belongs to which embedder. The embedder makes the id up: 1 to 64
+  letters, digits, `-` or `_`. A desktop server that manages who has control
+  drops input from a viewer with an id until its embedder takes control for it.
+  Without an id, pressing a key or button takes control.
 
 The WebSocket is `websockify`, relative to the page.
 
