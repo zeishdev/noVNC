@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    Zeish desktop viewer: a full-page view of one remote desktop, made to be
+    opened directly or framed. It connects by itself and reconnects by itself.
+    See docs/DESKTOP.md for the URL parameters and the messages it posts.
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Desktop</title>
+    <link rel="icon" type="image/x-icon" href="app/images/icons/zeish/favicon.ico">
+    <link rel="stylesheet" href="app/styles/desktop.css">
+    <script type="module" src="app/desktop.js"></script>
+</head>
+<body data-state="connecting">
+    <div id="last_frame" aria-hidden="true"></div>
+    <div id="screen"></div>
+    <div id="notice" role="status">
+        <span id="notice_text">Starting desktop</span>
+        <span id="notice_progress" aria-hidden="true"></span>
+    </div>
+</body>
+</html>

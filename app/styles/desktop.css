@@ -1,0 +1,85 @@
+/*
+ * Zeish desktop viewer
+ * This file is licensed under the 2-Clause BSD license (see LICENSE.txt).
+ */
+
+:root {
+    color-scheme: dark;
+    background: #0c0c0d;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+#screen, #last_frame {
+    position: fixed;
+    inset: 0;
+}
+
+/* The frame from before a drop, centred the way noVNC centres its own. */
+#last_frame {
+    display: flex;
+    opacity: 0.35;
+    pointer-events: none;
+}
+#last_frame canvas {
+    margin: auto;
+}
+[data-state="connected"] #last_frame {
+    display: none;
+}
+
+#notice {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #d6d6d9;
+    font: 500 13px/1.4 system-ui, sans-serif;
+    text-align: center;
+    pointer-events: none;
+}
+[data-state="connected"] #notice {
+    display: none;
+}
+
+#notice_progress {
+    position: relative;
+    width: 120px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.14);
+}
+#notice_progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    border-radius: inherit;
+    background: #f2f2f3;
+    animation: progress 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+[data-state="expired"] #notice_progress,
+[data-state="failed"] #notice_progress {
+    display: none;
+}
+
+@keyframes progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #notice_progress::after {
+        width: 100%;
+        animation: none;
+        opacity: 0.5;
+    }
+}
