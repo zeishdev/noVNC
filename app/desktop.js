@@ -7,6 +7,7 @@ import RFB from '../core/rfb.js';
 
 const RETRY_DELAYS_MS = [250, 500, 1000, 2000, 4000, 8000];
 const CONNECT_TIMEOUT_MS = 15000;
+const SESSION_CHECK_TIMEOUT_MS = 5000;
 const INPUT_REPORT_INTERVAL_MS = 5000;
 
 const params = new URLSearchParams(location.search);
@@ -101,13 +102,15 @@ async function handleDisconnect() {
 
 // A refused WebSocket looks the same whether the desktop is still booting or
 // the session ended, so ask for this page again: only an ended session is
-// answered with a login redirect or a 401.
+// answered with a login redirect or a 401. No retry is scheduled until this
+// settles, so a stalled answer has to count as "not expired".
 async function sessionExpired() {
     try {
         const response = await fetch(location.href, {
             cache: 'no-store',
             headers: { Accept: 'text/html' },
             redirect: 'manual',
+            signal: AbortSignal.timeout(SESSION_CHECK_TIMEOUT_MS),
         });
         return response.type === 'opaqueredirect' || response.status === 401;
     } catch {
