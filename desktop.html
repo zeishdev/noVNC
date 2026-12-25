@@ -11,6 +11,63 @@
     <title>Desktop</title>
     <link rel="icon" type="image/x-icon" href="app/images/icons/zeish/favicon.ico">
     <link rel="stylesheet" href="app/styles/desktop.css">
+    <!--
+    Every module that desktop.js needs. Without this list the browser finds them
+    level by level, with a round trip for each.
+    -->
+    <link rel="modulepreload" href="core/rfb.js">
+    <link rel="modulepreload" href="core/util/int.js">
+    <link rel="modulepreload" href="core/util/logging.js">
+    <link rel="modulepreload" href="core/util/strings.js">
+    <link rel="modulepreload" href="core/util/browser.js">
+    <link rel="modulepreload" href="core/base64.js">
+    <link rel="modulepreload" href="core/util/element.js">
+    <link rel="modulepreload" href="core/util/events.js">
+    <link rel="modulepreload" href="core/util/eventtarget.js">
+    <link rel="modulepreload" href="core/display.js">
+    <link rel="modulepreload" href="core/clipboard.js">
+    <link rel="modulepreload" href="core/inflator.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/inflate.js">
+    <link rel="modulepreload" href="vendor/pako/lib/utils/common.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/adler32.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/crc32.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/inffast.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/inftrees.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/zstream.js">
+    <link rel="modulepreload" href="core/deflator.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/deflate.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/trees.js">
+    <link rel="modulepreload" href="vendor/pako/lib/zlib/messages.js">
+    <link rel="modulepreload" href="core/input/keyboard.js">
+    <link rel="modulepreload" href="core/input/util.js">
+    <link rel="modulepreload" href="core/input/keysym.js">
+    <link rel="modulepreload" href="core/input/keysymdef.js">
+    <link rel="modulepreload" href="core/input/vkeys.js">
+    <link rel="modulepreload" href="core/input/fixedkeys.js">
+    <link rel="modulepreload" href="core/input/domkeytable.js">
+    <link rel="modulepreload" href="core/input/gesturehandler.js">
+    <link rel="modulepreload" href="core/util/cursor.js">
+    <link rel="modulepreload" href="core/websock.js">
+    <link rel="modulepreload" href="core/input/xtscancodes.js">
+    <link rel="modulepreload" href="core/encodings.js">
+    <link rel="modulepreload" href="core/ra2.js">
+    <link rel="modulepreload" href="core/crypto/crypto.js">
+    <link rel="modulepreload" href="core/crypto/aes.js">
+    <link rel="modulepreload" href="core/crypto/des.js">
+    <link rel="modulepreload" href="core/crypto/rsa.js">
+    <link rel="modulepreload" href="core/crypto/bigint.js">
+    <link rel="modulepreload" href="core/crypto/dh.js">
+    <link rel="modulepreload" href="core/crypto/md5.js">
+    <link rel="modulepreload" href="core/decoders/raw.js">
+    <link rel="modulepreload" href="core/decoders/copyrect.js">
+    <link rel="modulepreload" href="core/decoders/rre.js">
+    <link rel="modulepreload" href="core/decoders/hextile.js">
+    <link rel="modulepreload" href="core/decoders/zlib.js">
+    <link rel="modulepreload" href="core/decoders/tight.js">
+    <link rel="modulepreload" href="core/decoders/tightpng.js">
+    <link rel="modulepreload" href="core/decoders/zrle.js">
+    <link rel="modulepreload" href="core/decoders/jpeg.js">
+    <link rel="modulepreload" href="core/decoders/h264.js">
     <script type="module" src="app/desktop.js"></script>
 </head>
 <body data-state="connecting">
