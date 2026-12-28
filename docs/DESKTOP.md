@@ -16,7 +16,8 @@ reconnects by itself after a drop. There is no connect button.
   drops input from a viewer with an id until its embedder takes control for it.
   Without an id, pressing a key or button takes control.
 
-The WebSocket is `websockify`, relative to the page.
+The WebSocket is `websockify`, relative to the page. The page opens it before its
+own script has loaded.
 
 ## Messages to the embedding page
 

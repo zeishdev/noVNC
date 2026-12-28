@@ -12,7 +12,6 @@ const INPUT_REPORT_INTERVAL_MS = 5000;
 
 const params = new URLSearchParams(location.search);
 const viewOnly = ['1', 'true'].includes(params.get('view_only'));
-const viewerId = params.get('viewer');
 const embedded = window.parent !== window;
 
 const screen = document.getElementById('screen');
@@ -45,15 +44,12 @@ function connect() {
     clearTimeout(retryTimer);
     retryTimer = null;
 
-    const url = new URL('websockify', location.href);
-    url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    if (viewerId) {
-        url.searchParams.set('viewer', viewerId);
-    }
+    const { url } = window.desktop;
+    const { socket, received } = takeEarlyConnection();
 
     // 'shared' keeps other viewers connected. Some VNC servers drop everyone
     // else when a client joins without it.
-    rfb = new RFB(screen, url.href, { shared: true });
+    rfb = new RFB(screen, socket ?? url, { shared: true });
     rfb.scaleViewport = true;
     rfb.viewOnly = viewOnly;
     rfb.background = 'transparent';
@@ -64,6 +60,20 @@ function connect() {
     });
 
     connectTimer = setTimeout(() => rfb?.disconnect(), CONNECT_TIMEOUT_MS);
+
+    for (const message of received) {
+        socket.onmessage(message);
+    }
+}
+
+// The connection that the page opened before this script ran, once, unless it
+// has ended already.
+function takeEarlyConnection() {
+    const { socket, received } = window.desktop;
+    window.desktop.socket = null;
+    const usable = socket?.readyState === WebSocket.CONNECTING ||
+        socket?.readyState === WebSocket.OPEN;
+    return usable ? { socket, received } : { socket: null, received: [] };
 }
 
 function handleConnect() {
