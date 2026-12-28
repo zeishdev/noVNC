@@ -9,6 +9,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Desktop</title>
+    <!--
+    Connects while the rest of the page still loads. app/desktop.js takes the
+    connection over, with what arrived on it until then.
+    -->
+    <script>
+        window.desktop = (() => {
+            const url = new URL('websockify', location.href);
+            url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const viewer = new URLSearchParams(location.search).get('viewer');
+            if (viewer) {
+                url.searchParams.set('viewer', viewer);
+            }
+            const socket = new WebSocket(url.href);
+            const received = [];
+            socket.binaryType = 'arraybuffer';
+            socket.onmessage = message => received.push(message);
+            return { url: url.href, socket, received };
+        })();
+    </script>
     <link rel="icon" type="image/x-icon" href="app/images/icons/zeish/favicon.ico">
     <link rel="stylesheet" href="app/styles/desktop.css">
     <!--
